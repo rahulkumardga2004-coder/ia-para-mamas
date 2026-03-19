@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA para Mamás ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF5EE;--cream2:#F3EBE0;--brown:#8B4B1F;--brown-dark:#6B3515;--orange:#C9651A;--teal:#3D8F82;--text:#2C1810;--text-light:#7A5C4A;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;background:var(--cream);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(139,75,31,.09);}
+.logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--orange);}
+.btn{background:var(--brown);color:#fff;border:none;padding:12px 26px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;transition:.2s;text-decoration:none;display:inline-block;}
+.btn:hover{background:var(--brown-dark);transform:translateY(-1px);}
+
+.hero{padding:72px 24px 56px;text-align:center;max-width:720px;margin:0 auto;animation:fadeUp .7s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.sparkle{font-size:3rem;animation:float 3s ease-in-out infinite;display:block;margin-bottom:8px;}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.badge{display:inline-block;background:rgba(61,143,130,.12);color:var(--teal);font-size:.8rem;font-weight:500;padding:6px 18px;border-radius:50px;margin-bottom:28px;border:1px solid rgba(61,143,130,.25);}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,3.6rem);font-weight:900;line-height:1.1;margin-bottom:16px;}
+h1 em{font-style:italic;color:var(--orange);}
+.hero-sub{font-size:1.05rem;color:var(--text-light);line-height:1.7;max-width:500px;margin:0 auto 28px;font-weight:300;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px;}
+.pill{background:#fff;border:1.5px solid rgba(139,75,31,.13);border-radius:50px;padding:9px 18px;font-size:.86rem;color:var(--text);}
+.btn-hero{background:var(--brown);color:#fff;border:none;padding:18px 44px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:600;cursor:pointer;transition:.2s;text-decoration:none;display:inline-block;box-shadow:0 8px 28px rgba(139,75,31,.28);}
+.btn-hero:hover{background:var(--brown-dark);transform:translateY(-2px);}
+
+.section{padding:72px 24px;}
+.section-inner{max-width:860px;margin:0 auto;}
+.label{text-align:center;font-size:.75rem;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;text-align:center;margin-bottom:48px;line-height:1.2;}
+
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:540px;margin:0 auto 36px;}
+.problem-item{background:#fff;border-radius:14px;padding:18px 20px;font-size:.93rem;color:var(--text-light);border-left:3px solid var(--orange);line-height:1.5;}
+.solution-box{background:linear-gradient(135deg,var(--teal),#2d7268);color:#fff;border-radius:20px;padding:30px 36px;text-align:center;max-width:560px;margin:0 auto;}
+.solution-box p{font-size:1rem;line-height:1.65;font-weight:300;}
+.solution-box strong{font-weight:600;}
+
+.learn-bg{background:#fff;}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.learn-item{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;background:var(--cream);border-radius:14px;}
+.check{color:var(--teal);font-size:1rem;flex-shrink:0;margin-top:2px;}
+.learn-item span{font-size:.92rem;line-height:1.5;}
+
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;}
+.how-card{background:#fff;border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.05);}
+.how-icon{font-size:2rem;margin-bottom:10px;}
+.how-card h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:7px;}
+.how-card p{font-size:.84rem;color:var(--text-light);line-height:1.55;}
+
+.forwho-bg{background:var(--cream2);}
+.forwho-list{max-width:500px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+.forwho-item{display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:15px 20px;font-size:.93rem;}
+
+.imagine-box{background:linear-gradient(135deg,#f8ede0,#fdf6ee);border-radius:24px;padding:52px 40px;text-align:center;border:1.5px solid rgba(139,75,31,.1);}
+.imagine-items{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:24px;}
+.imagine-item{background:#fff;border-radius:50px;padding:12px 22px;font-size:.91rem;box-shadow:0 2px 10px rgba(0,0,0,.07);}
+.imagine-note{font-size:1.1rem;color:var(--orange);font-weight:600;font-family:'Playfair Display',serif;font-style:italic;}
+
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+.module-card{background:#fff;border-radius:16px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start;}
+.module-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--orange);line-height:1;flex-shrink:0;}
+.module-card h4{font-size:.93rem;font-weight:600;margin-bottom:4px;}
+.module-card p{font-size:.82rem;color:var(--text-light);}
+
+.bonus-bg{background:#fff;}
+.bonus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;}
+.bonus-card{background:var(--cream);border-radius:18px;padding:26px 20px;text-align:center;}
+.bonus-icon{font-size:2rem;margin-bottom:10px;}
+.bonus-card h4{font-size:.93rem;font-weight:600;margin-bottom:6px;}
+.bonus-card p{font-size:.82rem;color:var(--text-light);line-height:1.5;}
+
+.pricing-bg{background:var(--cream2);}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px;align-items:start;}
+.price-card{background:#fff;border-radius:24px;padding:34px 28px;position:relative;border:2px solid transparent;transition:.2s;}
+.price-card:hover{transform:translateY(-4px);}
+.price-card.popular{border-color:var(--orange);transform:scale(1.04);}
+.price-card.popular:hover{transform:scale(1.04) translateY(-4px);}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:.76rem;font-weight:600;padding:5px 18px;border-radius:50px;white-space:nowrap;}
+.price-tier{font-size:.75rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-light);margin-bottom:6px;}
+.price-name{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;margin-bottom:4px;}
+.price-amount{font-size:2.5rem;font-weight:700;color:var(--brown);line-height:1;margin-bottom:5px;}
+.price-amount span{font-size:1.2rem;}
+.price-desc{font-size:.84rem;color:var(--text-light);margin-bottom:22px;font-weight:300;}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:26px;}
+.price-features li{font-size:.87rem;display:flex;gap:10px;align-items:flex-start;line-height:1.45;}
+.price-features li::before{content:"✔";color:var(--teal);flex-shrink:0;font-weight:600;}
+.price-cta{width:100%;padding:14px;border-radius:50px;border:2px solid var(--brown);background:transparent;color:var(--brown);font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:600;cursor:pointer;transition:.2s;}
+.price-card.popular .price-cta{background:var(--brown);color:#fff;}
+.price-cta:hover{background:var(--brown);color:#fff;}
+.guarantee{text-align:center;margin-top:32px;font-size:.88rem;color:var(--text-light);display:flex;align-items:center;justify-content:center;gap:8px;}
+
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;}
+.test-card{background:#fff;border-radius:20px;padding:26px;border:1.5px solid rgba(139,75,31,.08);}
+.stars{color:var(--orange);font-size:.9rem;margin-bottom:12px;}
+.test-card p{font-size:.89rem;line-height:1.65;color:var(--text);margin-bottom:16px;font-weight:300;font-style:italic;}
+.author{display:flex;align-items:center;gap:10px;}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--brown));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.88rem;font-weight:600;flex-shrink:0;}
+.author-name{font-size:.86rem;font-weight:600;}
+.author-role{font-size:.76rem;color:var(--text-light);}
+
+.cta-final{background:linear-gradient(135deg,var(--brown) 0%,var(--brown-dark) 100%);padding:88px 24px;text-align:center;color:#fff;}
+.cta-final h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-bottom:14px;}
+.cta-final p{font-size:1.05rem;opacity:.82;margin-bottom:36px;font-weight:300;max-width:400px;margin-left:auto;margin-right:auto;}
+.btn-white{background:#fff;color:var(--brown);border:none;padding:18px 44px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:.2s;text-decoration:none;display:inline-block;box-shadow:0 8px 28px rgba(0,0,0,.2);}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.28);}
+
+/* VIDEO */
+.video-section{padding:0 24px 64px;max-width:760px;margin:0 auto;}
+.video-outer{border-radius:24px;overflow:hidden;box-shadow:0 24px 64px rgba(139,75,31,.2);background:#0d0705;}
+.video-canvas{width:100%;display:block;aspect-ratio:16/9;}
+.video-controls{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#0d0705;}
+.vc-btn{background:rgba(255,255,255,0.12);border:none;color:#fff;border-radius:8px;padding:7px 18px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.vc-btn:hover{background:rgba(255,255,255,0.22);}
+.vc-progress{flex:1;height:4px;background:rgba(255,255,255,0.15);border-radius:4px;overflow:hidden;cursor:pointer;}
+.vc-fill{height:100%;background:linear-gradient(90deg,#C9651A,#e8832a);border-radius:4px;width:0%;transition:width .1s linear;}
+.vc-time{color:rgba(255,255,255,0.5);font-size:12px;min-width:70px;text-align:right;font-family:monospace;}
+
+/* COUNTERS */
+.counters{background:var(--brown);padding:40px 24px;}
+.counters-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;}
+.counter-item{text-align:center;padding:16px 20px;border-right:1px solid rgba(255,255,255,.15);}
+.counter-item:last-child{border-right:none;}
+.counter-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:#fff;line-height:1;display:block;}
+.counter-label{font-size:.82rem;color:rgba(255,255,255,.7);margin-top:4px;display:block;}
+
+/* TIMER */
+.timer-bar{background:linear-gradient(90deg,#b33a00,#C9651A);padding:12px 24px;text-align:center;color:#fff;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;}
+.timer-countdown{font-family:monospace;font-size:1.3rem;font-weight:700;background:rgba(0,0,0,.25);padding:4px 14px;border-radius:8px;letter-spacing:2px;}
+.timer-label{font-size:.82rem;opacity:.85;}
+
+/* ANTES DESPUES */
+.antdes-bg{background:#fff;}
+.antdes-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:720px;margin:0 auto;}
+.chat-mock{background:var(--cream);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;}
+.chat-mock .chat-title{font-size:.75rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.chat-mock.before .chat-title{color:#e05a5a;}
+.chat-mock.after .chat-title{color:var(--teal);}
+.msg{border-radius:14px;padding:10px 14px;font-size:.84rem;line-height:1.5;max-width:88%;}
+.msg.user{background:#fff;border:1.5px solid rgba(139,75,31,.12);align-self:flex-end;}
+.msg.bot{background:var(--teal);color:#fff;align-self:flex-start;}
+.msg.bot.gpt{background:#10a37f;}
+.msg.stress{background:#ffeaea;color:#b00;border:1.5px solid #f5c0c0;align-self:flex-end;}
+.msg.tired{background:#f0f0f0;color:#888;align-self:flex-start;font-style:italic;}
+.antdes-arrow{display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--orange);}
+@media(max-width:600px){.antdes-grid{grid-template-columns:1fr;}.antdes-arrow{transform:rotate(90deg);}}
+
+/* LESSON PREVIEW */
+.preview-bg{background:var(--cream2);}
+.preview-box{max-width:680px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.08);}
+.preview-header{background:linear-gradient(135deg,var(--brown),var(--brown-dark));padding:20px 28px;color:#fff;display:flex;align-items:center;gap:14px;}
+.preview-icon{font-size:2rem;}
+.preview-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:2px;}
+.preview-header p{font-size:.8rem;opacity:.75;}
+.preview-steps{padding:24px 28px;display:flex;flex-direction:column;gap:14px;}
+.prev-step{display:flex;gap:14px;align-items:flex-start;}
+.prev-num{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.prev-text strong{font-size:.92rem;display:block;margin-bottom:2px;}
+.prev-text span{font-size:.82rem;color:var(--text-light);}
+.preview-cta{padding:20px 28px;border-top:1px solid rgba(139,75,31,.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.preview-cta p{font-size:.85rem;color:var(--text-light);}
+
+/* PAYMENT SECURITY */
+.payment-bar{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:20px 24px;background:var(--cream);border-top:1px solid rgba(139,75,31,.08);}
+.pay-badge{display:flex;align-items:center;gap:7px;font-size:.82rem;color:var(--text-light);}
+.pay-card{background:#fff;border:1.5px solid rgba(139,75,31,.12);border-radius:8px;padding:5px 12px;font-size:.78rem;font-weight:700;letter-spacing:.5px;}
+.pay-card.visa{color:#1a1f71;}
+.pay-card.mc{color:#eb001b;}
+.pay-ssl{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--teal);font-weight:500;}
+
+/* WHATSAPP */
+.wa-btn{position:fixed;bottom:24px;right:24px;z-index:500;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.4);text-decoration:none;transition:.2s;animation:waPulse 2.5s ease-in-out infinite;}
+.wa-btn:hover{transform:scale(1.1);}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.4)}50%{box-shadow:0 6px 32px rgba(37,211,102,.7)}}
+.wa-btn svg{width:30px;height:30px;fill:#fff;}
+.faq-bg{background:#fff;}
+.faq-list{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px;}
+.faq-item{border:1.5px solid rgba(139,75,31,.1);border-radius:16px;overflow:hidden;}
+.faq-q{width:100%;background:transparent;border:none;padding:20px 24px;text-align:left;font-family:'DM Sans',sans-serif;font-size:.97rem;font-weight:600;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:.2s;}
+.faq-q:hover{background:var(--cream);}
+.faq-icon{font-size:1.2rem;color:var(--orange);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease, padding .3s ease;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-a p{padding:0 24px 20px;font-size:.9rem;color:var(--text-light);line-height:1.7;font-weight:300;}
+
+footer{background:var(--cream);text-align:center;padding:26px;font-size:.8rem;color:var(--text-light);border-top:1px solid rgba(139,75,31,.08);}
+footer a{color:var(--orange);text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:999;background:#fff;border-top:1.5px solid rgba(139,75,31,.12);box-shadow:0 -8px 32px rgba(0,0,0,.1);padding:18px 32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;transform:translateY(100%);transition:transform .4s ease;}
+.cookie-banner.show{transform:translateY(0);}
+.cookie-text{flex:1;min-width:220px;font-size:.84rem;color:var(--text-light);line-height:1.55;}
+.cookie-text a{color:var(--orange);}
+.cookie-btns{display:flex;gap:10px;flex-shrink:0;}
+.cookie-accept{background:var(--brown);color:#fff;border:none;padding:10px 24px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;}
+.cookie-accept:hover{background:var(--brown-dark);}
+.cookie-decline{background:transparent;color:var(--text-light);border:1.5px solid rgba(139,75,31,.2);padding:10px 20px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.88rem;cursor:pointer;transition:.2s;}
+.cookie-decline:hover{border-color:var(--brown);color:var(--brown);}
+
+.policy-check{display:flex;align-items:flex-start;gap:10px;margin-top:14px;}
+.policy-check input[type=checkbox]{width:17px;height:17px;margin-top:2px;accent-color:var(--brown);flex-shrink:0;cursor:pointer;}
+.policy-check label{font-size:.8rem;color:var(--text-light);line-height:1.5;cursor:pointer;}
+.policy-check label a{color:var(--orange);}
+.price-cta:disabled{opacity:.45;cursor:not-allowed;}
+
+@media(max-width:600px){
+  nav{padding:14px 20px;}
+  .problem-grid{grid-template-columns:1fr;}
+  .price-card.popular{transform:scale(1);}
+  .imagine-box{padding:36px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TIMER -->
+<div class="timer-bar">
+  <span class="timer-label">🔥 Oferta especial termina en:</span>
+  <span class="timer-countdown" id="timerDisplay">23:59:59</span>
+  <span class="timer-label">— ¡No pierdas tu descuento!</span>
+</div>
+
+<nav>
+  <div class="logo">IA para Mamás ✨</div>
+  <a href="#precios" class="btn">Empieza ahora</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="sparkle">✨</span>
+  <div class="badge">Curso 100% online · En español</div>
+  <h1>Menos estrés.<br><em>Más tiempo.</em><br>Más oportunidades.</h1>
+  <p class="hero-sub">Descubre cómo usar la inteligencia artificial para organizar tu vida, ayudar a tus hijos y empezar a ganar dinero — sin conocimientos técnicos.</p>
+  <div class="hero-pills">
+    <div class="pill">👉 Curso práctico 100% online</div>
+    <div class="pill">🚀 Resultados desde el primer día</div>
+  </div>
+  <a href="#precios" class="btn-hero">Empieza ahora →</a>
+</div>
+
+<!-- COUNTERS -->
+<div class="counters">
+  <div class="counters-inner">
+    <div class="counter-item"><span class="counter-num" data-target="500">0</span><span class="counter-label">Mamás ya aprendieron</span></div>
+    <div class="counter-item"><span class="counter-num" data-target="6">0</span><span class="counter-label">Módulos del curso</span></div>
+    <div class="counter-item"><span class="counter-num" data-target="98">0</span><span class="counter-label">% de satisfacción</span></div>
+    <div class="counter-item"><span class="counter-num" data-target="50">0</span><span class="counter-label">Prompts incluidos</span></div>
+    <div class="counter-item"><span class="counter-num">∞</span><span class="counter-label">Acceso de por vida</span></div>
+  </div>
+</div>
+
+<!-- VIDEO -->
+<div class="video-section">
+  <div class="video-outer">
+    <canvas id="videoCanvas" class="video-canvas"></canvas>
+    <div class="video-controls">
+      <button class="vc-btn" id="playBtn">▶ Play</button>
+      <div class="vc-progress" id="vcProg"><div class="vc-fill" id="vcFill"></div></div>
+      <div class="vc-time" id="vcTime">0:00 / 0:30</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+const canvas=document.getElementById('videoCanvas');
+const ctx=canvas.getContext('2d');
+const W=800,H=450;
+canvas.width=W;canvas.height=H;
+const DURATION=30;
+let t=0,playing=false,raf=null,last=null;
+
+const scenes=[
+  {start:0,end:5,fn:sceneStress},
+  {start:5,end:10,fn:sceneSolution},
+  {start:10,end:16,fn:sceneMom},
+  {start:16,end:22,fn:sceneAI},
+  {start:22,end:27,fn:sceneResults},
+  {start:27,end:30,fn:sceneCTA},
+];
+
+function ease(x){return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function lerp(a,b,t){return a+(b-a)*t;}
+function alpha(p,fi=0.2,fo=0.8){if(p<fi)return p/fi;if(p>fo)return(1-p)/(1-fo);return 1;}
+
+function ft(text,x,y,size,color,weight){
+  ctx.save();ctx.font=(weight||'normal')+' '+size+'px Georgia,serif';
+  ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(text,x,y);ctx.restore();
+}
+function rr(x,y,w,h,r,fill,stroke){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
+}
+
+function sceneStress(p){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a0a0a');g.addColorStop(1,'#2d1010');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const shake=p>0.1&&p<0.85?Math.sin(t*40)*3*(1-p):0;
+  ctx.save();ctx.translate(shake,0);
+  const a=alpha(p);ctx.globalAlpha=a;
+  const cx=W/2,cy=230;
+  rr(cx-25,cy-10,50,80,8,'#c9936b');
+  ctx.beginPath();ctx.arc(cx,cy-40,35,0,Math.PI*2);ctx.fillStyle='#d9a67a';ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy-55,36,Math.PI,Math.PI*2);ctx.fillStyle='#3d2010';ctx.fill();
+  ctx.fillRect(cx-36,cy-55,72,20);
+  ctx.fillStyle='#3d2010';
+  ctx.beginPath();ctx.ellipse(cx-12,cy-42,8,3,0.1,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(cx+12,cy-42,8,3,-0.1,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy-28,10,0.2,Math.PI-0.2);ctx.strokeStyle='#3d2010';ctx.lineWidth=2;ctx.stroke();
+  const sw=Math.sin(t*3)*3;
+  ctx.beginPath();ctx.arc(cx+30+sw,cy-50,5,0,Math.PI*2);ctx.fillStyle='#6bb5d9';ctx.fill();
+  const words=[['😓 Sin tiempo',-160,-90],['📋 Todo pendiente',120,-60],['💸 ¿Y el dinero?',-140,30],['😴 Agotada',150,50]];
+  words.forEach(([w,ox,oy],i)=>{
+    const wobble=Math.sin(t*1.5+i*1.2)*6;
+    ctx.globalAlpha=a*0.85;
+    rr(cx+ox-5,cy+oy-18+wobble,w.length*8+10,32,8,'rgba(180,40,40,0.35)','rgba(255,100,100,0.4)');
+    ctx.font='14px sans-serif';ctx.fillStyle='#ffaaaa';ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText(w,cx+ox,cy+oy+wobble+2);
+  });
+  ctx.globalAlpha=a;
+  ft('¿Te sientes así?',W/2,50,32,'#ff8080','bold');
+  ft('Hay una solución.',W/2,H-40,20,'rgba(255,180,180,0.7)');
+  ctx.globalAlpha=1;ctx.restore();
+}
+
+function sceneSolution(p){
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0a1a14');bg.addColorStop(1,'#0d2a1e');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const a=alpha(p);ctx.globalAlpha=a;
+  const burst=ease(clamp(p*3,0,1));
+  for(let i=0;i<12;i++){
+    const angle=(i/12)*Math.PI*2+t*0.3;const len=lerp(0,180,burst);
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(angle);
+    ctx.strokeStyle=`rgba(${i%2?'201,101,26':'61,143,130'},${0.4*a})`;
+    ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(20,0);ctx.lineTo(len,0);ctx.stroke();ctx.restore();
+  }
+  const r=lerp(0,100,burst);
+  const glow=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,r);
+  glow.addColorStop(0,'rgba(201,101,26,0.6)');glow.addColorStop(1,'rgba(201,101,26,0)');
+  ctx.fillStyle=glow;ctx.beginPath();ctx.arc(W/2,H/2,r,0,Math.PI*2);ctx.fill();
+  ctx.save();ctx.translate(W/2,H/2);const sc=lerp(0,1,ease(clamp(p*2.5,0,1)));ctx.scale(sc,sc);
+  ft('IA',0,0,80,'#C9651A','bold');ctx.restore();
+  ['Inteligencia Artificial','para tu vida diaria'].forEach((l,i)=>{
+    ctx.globalAlpha=a*ease(clamp((p-0.3-i*0.15)/0.3,0,1));
+    ft(l,W/2,H/2+70+i*36,22,'#9FE1CB');
+  });
+  ctx.globalAlpha=a;ft('La solución que buscabas',W/2,60,28,'#e8a97a','bold');ctx.globalAlpha=1;
+}
+
+function sceneMom(p){
+  const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#FAF5EE');bg.addColorStop(1,'#F3EBE0');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const a=alpha(p);ctx.globalAlpha=a;
+  const cx=W/2-60,cy=230;
+  ctx.fillStyle='#C9651A';ctx.beginPath();ctx.moveTo(cx-30,cy+10);ctx.quadraticCurveTo(cx-40,cy+90,cx-50,cy+110);ctx.lineTo(cx+50,cy+110);ctx.quadraticCurveTo(cx+40,cy+90,cx+30,cy+10);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy-40,36,0,Math.PI*2);ctx.fillStyle='#d9a67a';ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy-56,37,Math.PI*1.1,Math.PI*1.9);ctx.fillStyle='#3d2010';ctx.fill();
+  ctx.fillRect(cx-37,cy-58,74,16);ctx.fillStyle='#3d2010';ctx.fillRect(cx-37,cy-55,8,50);ctx.fillRect(cx+29,cy-55,8,50);
+  ctx.fillStyle='#3d2010';
+  ctx.beginPath();ctx.arc(cx-11,cy-43,5,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(cx+11,cy-43,5,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy-28,12,0,Math.PI);ctx.strokeStyle='#3d2010';ctx.lineWidth=2.5;ctx.stroke();
+  ctx.globalAlpha=a*0.3;ctx.fillStyle='#e8826a';
+  ctx.beginPath();ctx.ellipse(cx-18,cy-35,9,6,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(cx+18,cy-35,9,6,0,0,Math.PI*2);ctx.fill();
+  ctx.globalAlpha=a;
+  const armBob=Math.sin(t*2)*4;
+  rr(cx+25,cy-10+armBob,18,55,8,'#d9a67a');
+  rr(cx+38,cy-30+armBob,38,62,8,'#2C1810');
+  rr(cx+41,cy-26+armBob,32,54,4,'#1a6e5e');
+  rr(cx+43,cy-20+armBob,26,12,3,'rgba(255,255,255,0.9)');
+  rr(cx+47,cy-4+armBob,22,12,3,'rgba(201,101,26,0.9)');
+  rr(cx+43,cy+12+armBob,26,12,3,'rgba(255,255,255,0.9)');
+  for(let i=0;i<5;i++){
+    const sp=((t*0.4+i*0.2)%1);
+    ctx.globalAlpha=a*(1-sp)*0.9;ctx.font='18px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(['✨','⭐','✦','🌟','💫'][i],cx+80+i*20,cy+50-sp*160);
+  }
+  ctx.globalAlpha=a;
+  const bx=W/2+60;
+  ['✔ Más tiempo libre','✔ Casa organizada','✔ Hijos felices','✔ Ingresos extras'].forEach((b,i)=>{
+    ctx.globalAlpha=a*ease(clamp((p-0.1-i*0.12)/0.25,0,1));
+    ctx.font='bold 17px sans-serif';ctx.fillStyle='#2C1810';ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText(b,bx,cy-40+i*40);
+  });
+  ctx.globalAlpha=a;ft('Así se ve tu vida con IA',W/2,50,30,'#8B4B1F','bold');ctx.globalAlpha=1;
+}
+
+function sceneAI(p){
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#06111a');bg.addColorStop(1,'#0a1d2e');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const a=alpha(p);ctx.globalAlpha=a;
+  const tools=[
+    {name:'ChatGPT',icon:'💬',color:'#10a37f',desc:'Redacta y responde'},
+    {name:'Canva IA',icon:'🎨',color:'#7c4dff',desc:'Diseños en segundos'},
+    {name:'Organización',icon:'📅',color:'#C9651A',desc:'Semana planificada'},
+    {name:'Ingresos',icon:'💶',color:'#f59e0b',desc:'Trabaja desde casa'},
+    {name:'Educación',icon:'📚',color:'#3D8F82',desc:'Apoya a tus hijos'},
+    {name:'Redes',icon:'📱',color:'#e11d48',desc:'Contenido fácil'},
+  ];
+  const cols=3,tw=200,th=110,gx=40,gy=40;
+  const ox=(W-cols*tw-(cols-1)*gx)/2,oy=90;
+  tools.forEach((tool,i)=>{
+    const col=i%cols,row=Math.floor(i/cols);
+    const x=ox+col*(tw+gx),y=oy+row*(th+gy);
+    const sc=ease(clamp((p-0.05-i*0.06)/0.3,0,1));
+    ctx.save();ctx.translate(x+tw/2,y+th/2);ctx.scale(sc,sc);ctx.translate(-tw/2,-th/2);
+    rr(0,0,tw,th,12,'rgba(255,255,255,0.06)',tool.color+'66');
+    ctx.font='28px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tool.icon,tw/2,th/2-18);
+    ctx.font='bold 14px sans-serif';ctx.fillStyle='#fff';ctx.fillText(tool.name,tw/2,th/2+10);
+    ctx.font='12px sans-serif';ctx.fillStyle='rgba(255,255,255,0.55)';ctx.fillText(tool.desc,tw/2,th/2+28);
+    const pulse=Math.sin(t*2+i*0.8)*0.3+0.7;ctx.strokeStyle=tool.color;ctx.lineWidth=1.5*pulse;
+    rr(0,0,tw,th,12,null,tool.color);ctx.restore();
+  });
+  ctx.globalAlpha=a;ft('Herramientas que usarás',W/2,50,28,'#9FE1CB','bold');ctx.globalAlpha=1;
+}
+
+function sceneResults(p){
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#FAF5EE');bg.addColorStop(1,'#F3EBE0');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const a=alpha(p);
+  const bars=[
+    {label:'Tiempo libre',before:20,after:80,color:'#3D8F82'},
+    {label:'Organización',before:30,after:90,color:'#C9651A'},
+    {label:'Ingresos',before:10,after:65,color:'#f59e0b'},
+    {label:'Bienestar',before:25,after:85,color:'#8B4B1F'},
+  ];
+  const bx=80,bw=240,bh=20,gap=52,startY=130;
+  bars.forEach((bar,i)=>{
+    const bp=ease(clamp((p-0.05-i*0.1)/0.4,0,1));
+    ctx.globalAlpha=a;
+    ctx.font='14px sans-serif';ctx.fillStyle='#7A5C4A';ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText(bar.label,bx,startY+i*gap-2);
+    rr(bx,startY+i*gap+12,bw*(bar.before/100),bh,6,'rgba(139,75,31,0.18)');
+    ctx.font='11px sans-serif';ctx.fillStyle='#bbb';ctx.fillText('Antes',bx+4,startY+i*gap+12+bh/2);
+    rr(bx,startY+i*gap+12+bh+4,bw*(bar.after/100)*bp,bh,6,bar.color);
+    if(bp>0.15){ctx.font='11px sans-serif';ctx.fillStyle='#fff';ctx.fillText('Con IA',bx+4,startY+i*gap+12+bh+4+bh/2);}
+    ctx.globalAlpha=a*bp;ctx.font='bold 18px sans-serif';ctx.fillStyle=bar.color;
+    ctx.fillText('+'+Math.round((bar.after-bar.before)*bp)+'%',bx+bw+14,startY+i*gap+12+bh+4+bh/2);
+  });
+  const qp=ease(clamp((p-0.4)/0.4,0,1));
+  ctx.globalAlpha=a*qp;
+  rr(W/2+60,100,280,220,16,'rgba(139,75,31,0.07)','rgba(201,101,26,0.3)');
+  ctx.font='italic 15px Georgia,serif';ctx.fillStyle='#5a3820';ctx.textAlign='center';ctx.textBaseline='top';
+  ['"En una semana ya usaba','la IA para todo. No puedo','creer que no lo usara antes."'].forEach((l,i)=>ctx.fillText(l,W/2+200,118+i*30));
+  ctx.font='bold 13px sans-serif';ctx.fillStyle='#C9651A';ctx.textBaseline='middle';ctx.fillText('— María G., Madrid',W/2+200,222);
+  ctx.font='16px sans-serif';ctx.fillText('★★★★★',W/2+200,248);
+  ctx.globalAlpha=a;ft('Resultados reales',W/2,50,30,'#8B4B1F','bold');ctx.globalAlpha=1;
+}
+
+function sceneCTA(p){
+  const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#8B4B1F');bg.addColorStop(1,'#6B3515');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const a=alpha(p,0.15,1);
+  for(let i=0;i<20;i++){
+    const sp=((t*0.25+i*0.05)%1),angle=(i/20)*Math.PI*2;
+    const r=100+i*12,px=W/2+Math.cos(angle+t*0.2)*r*(0.5+sp*0.5),py=H/2+Math.sin(angle+t*0.15)*r*0.4;
+    ctx.globalAlpha=a*(1-sp)*0.6;ctx.fillStyle=['#fff','#ffd700','#C9651A','#9FE1CB'][i%4];
+    ctx.beginPath();ctx.arc(px,py,2+sp*2,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=a;
+  ctx.save();ctx.translate(W/2,150);const sc=ease(clamp(p*4,0,1));ctx.scale(sc,sc);ft('IA para Mamás',0,0,48,'#fff','bold');ctx.restore();
+  const sub=ease(clamp(p*3-0.3,0,1));
+  ctx.globalAlpha=a*sub;
+  ft('✨ Menos estrés. Más tiempo.',W/2,210,22,'rgba(255,220,180,0.9)');
+  ft('Más oportunidades.',W/2,240,22,'rgba(255,220,180,0.9)');
+  const bp=ease(clamp(p*2-0.5,0,1)),pulse=Math.sin(t*3)*0.04+1;
+  ctx.globalAlpha=a*bp;ctx.save();ctx.translate(W/2,330);ctx.scale(pulse,pulse);
+  rr(-120,-28,240,56,28,'rgba(255,255,255,0.95)');
+  ctx.font='bold 18px sans-serif';ctx.fillStyle='#8B4B1F';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Empieza ahora →',0,0);ctx.restore();
+  ctx.globalAlpha=a*bp;rr(W/2+100,300,110,50,12,'rgba(201,101,26,0.9)');
+  ctx.font='bold 20px sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('desde 49€',W/2+155,325);
+  ctx.globalAlpha=a*bp*0.8;ctx.font='13px sans-serif';ctx.fillStyle='rgba(255,255,255,0.7)';ctx.fillText('🛡️ Garantía de devolución 7 días',W/2,395);
+  ctx.globalAlpha=1;
+}
+
+function render(ts){
+  if(!last)last=ts;
+  const dt=Math.min((ts-last)/1000,0.05);last=ts;
+  if(playing){t+=dt;if(t>=DURATION){t=DURATION;playing=false;document.getElementById('playBtn').textContent='↺ Repetir';}}
+  ctx.clearRect(0,0,W,H);
+  const scene=scenes.find(s=>t>=s.start&&t<s.end)||scenes[scenes.length-1];
+  const p=clamp((t-scene.start)/(scene.end-scene.start),0,1);
+  scene.fn(p);
+  scenes.forEach(s=>{
+    if(t>s.end-0.25&&t<s.end){ctx.fillStyle=`rgba(0,0,0,${ease((t-(s.end-0.25))/0.25)*0.85})`;ctx.fillRect(0,0,W,H);}
+    if(t>s.start&&t<s.start+0.25){ctx.fillStyle=`rgba(0,0,0,${(1-ease((t-s.start)/0.25))*0.85})`;ctx.fillRect(0,0,W,H);}
+  });
+  document.getElementById('vcFill').style.width=(t/DURATION*100)+'%';
+  const sec=Math.floor(t),s2=sec%60;
+  document.getElementById('vcTime').textContent='0:'+sec.toString().padStart(2,'0')+' / 0:30';
+  raf=requestAnimationFrame(render);
+}
+
+document.getElementById('playBtn').addEventListener('click',()=>{
+  if(t>=DURATION){t=0;last=null;}
+  playing=!playing;
+  document.getElementById('playBtn').textContent=playing?'⏸ Pausa':'▶ Play';
+  if(playing&&!raf)raf=requestAnimationFrame(render);
+});
+document.getElementById('vcProg').addEventListener('click',e=>{
+  const rect=e.currentTarget.getBoundingClientRect();
+  t=(e.clientX-rect.left)/rect.width*DURATION;last=null;
+});
+raf=requestAnimationFrame(render);
+})();
+</script>
+
+<!-- PROBLEM -->
+<section class="section">
+  <div class="section-inner">
+    <p class="label">¿Te suena familiar?</p>
+    <h2>¿Te identificas?</h2>
+    <div class="problem-grid">
+      <div class="problem-item">😓 No tienes tiempo para nada</div>
+      <div class="problem-item">😴 Siempre estás cansada</div>
+      <div class="problem-item">📋 Te cuesta organizarte</div>
+      <div class="problem-item">💸 Quieres ingresos extra pero no sabes por dónde empezar</div>
+    </div>
+    <div class="solution-box">
+      <p>💡 <strong>La solución está aquí.</strong><br><br>Con herramientas como ChatGPT puedes hacer en minutos lo que antes tomaba horas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section class="section learn-bg">
+  <div class="section-inner">
+    <p class="label">¿Qué aprenderás?</p>
+    <h2>Todo lo que necesitas</h2>
+    <div class="learn-grid">
+      <div class="learn-item"><span class="check">✔</span><span>Planificar tu semana en minutos</span></div>
+      <div class="learn-item"><span class="check">✔</span><span>Crear menús saludables y ahorrar dinero</span></div>
+      <div class="learn-item"><span class="check">✔</span><span>Ayudar a tus hijos con estudios</span></div>
+      <div class="learn-item"><span class="check">✔</span><span>Crear contenido para redes sociales</span></div>
+      <div class="learn-item"><span class="check">✔</span><span>Usar Canva sin experiencia</span></div>
+      <div class="learn-item"><span class="check">✔</span><span>Generar ingresos desde casa</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-inner">
+    <p class="label">¿Cómo funciona?</p>
+    <h2>Aprende haciendo,<br>no solo viendo</h2>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-icon">📱</div><h3>Acceso inmediato</h3><p>Desde móvil u ordenador, en cualquier momento.</p></div>
+      <div class="how-card"><div class="how-icon">🎥</div><h3>Lecciones cortas</h3><p>10–15 minutos. Perfectas para tu ritmo de vida.</p></div>
+      <div class="how-card"><div class="how-icon">🧠</div><h3>Explicaciones simples</h3><p>Sin tecnicismos. Claro y directo.</p></div>
+      <div class="how-card"><div class="how-icon">✍️</div><h3>Ejercicios prácticos</h3><p>Aplicas lo aprendido desde el primer día.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="section forwho-bg">
+  <div class="section-inner">
+    <p class="label">Este curso es para ti si…</p>
+    <h2>¿Eres tú?</h2>
+    <div class="forwho-list">
+      <div class="forwho-item">✔ Eres mamá ocupada</div>
+      <div class="forwho-item">✔ Quieres simplificar tu vida</div>
+      <div class="forwho-item">✔ Te interesa la tecnología pero no sabes por dónde empezar</div>
+      <div class="forwho-item">✔ Buscas ingresos extra desde casa</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGINE -->
+<section class="section">
+  <div class="section-inner">
+    <div class="imagine-box">
+      <p class="label">Imagina esto…</p>
+      <h2>Tu vida con IA</h2>
+      <div class="imagine-items">
+        <div class="imagine-item">⏰ Tienes más tiempo para ti</div>
+        <div class="imagine-item">📅 Tu semana está organizada</div>
+        <div class="imagine-item">📚 Tus hijos reciben más ayuda</div>
+        <div class="imagine-item">💶 Puedes ganar dinero desde casa</div>
+      </div>
+      <p class="imagine-note">✨ Todo gracias a la IA</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="section learn-bg">
+  <div class="section-inner">
+    <p class="label">Contenido del curso</p>
+    <h2>Lo que verás dentro</h2>
+    <div class="modules-grid">
+      <div class="module-card"><div class="module-num">01</div><div><h4>Introducción a la IA</h4><p>Qué es, cómo funciona y por qué cambia todo.</p></div></div>
+      <div class="module-card"><div class="module-num">02</div><div><h4>IA para la vida diaria</h4><p>Tareas del hogar, planificación y organización.</p></div></div>
+      <div class="module-card"><div class="module-num">03</div><div><h4>Niños y educación</h4><p>Apoya el aprendizaje de tus hijos con IA.</p></div></div>
+      <div class="module-card"><div class="module-num">04</div><div><h4>Redes sociales fáciles</h4><p>Crea contenido que conecta, sin esfuerzo.</p></div></div>
+      <div class="module-card"><div class="module-num">05</div><div><h4>Organización personal</h4><p>Menús, listas, agenda — todo en minutos.</p></div></div>
+      <div class="module-card"><div class="module-num">06</div><div><h4>Cómo ganar dinero con IA</h4><p>Ideas reales para generar ingresos desde casa.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUSES -->
+<section class="section bonus-bg">
+  <div class="section-inner">
+    <p class="label">🎁 Bonus</p>
+    <h2>Regalos incluidos</h2>
+    <div class="bonus-grid">
+      <div class="bonus-card"><div class="bonus-icon">📝</div><h4>50 prompts listos</h4><p>Copia, pega y úsalos hoy mismo.</p></div>
+      <div class="bonus-card"><div class="bonus-icon">📋</div><h4>Plantillas prácticas</h4><p>Para organización, menús y más.</p></div>
+      <div class="bonus-card"><div class="bonus-icon">💡</div><h4>Ideas de ingresos</h4><p>Guía "Cómo ganar dinero con IA".</p></div>
+      <div class="bonus-card"><div class="bonus-icon">👥</div><h4>Comunidad privada</h4><p>Aprende con otras mamás como tú.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-bg" id="precios">
+  <div class="section-inner">
+    <p class="label">Planes y precios</p>
+    <h2>Elige tu plan</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Plan</div>
+        <div class="price-name">Básico</div>
+        <div class="price-amount"><span>€</span>49</div>
+        <div class="price-desc">Perfecto para empezar</div>
+        <ul class="price-features">
+          <li>Acceso completo al curso</li>
+          <li>Todas las lecciones</li>
+          <li>Acceso desde móvil y ordenador</li>
+          <li>Actualizaciones futuras</li>
+        </ul>
+        <a href="https://platnica24.club/connect/form?site=platnica24.club&icon=https%3A%2F%2Fs6.imgcdn.dev%2F8xixd.png&image=https%3A%2F%2Fs6.imgcdn.dev%2F8xQsM.png&amount=49&symbol=EUR&riderect_success=https%3A%2F%2Fmywebsite.com%2Forder%2Fsuccess&riderect_failed=https%3A%2F%2Fmywebsite.com%2Forder%2Ffailed&riderect_back=https%3A%2F%2Fmywebsite.com&order_id=12345667" class="price-cta" style="display:block;text-align:center;text-decoration:none;">Comprar ahora</a>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">⭐ Más popular</div>
+        <div class="price-tier">Plan</div>
+        <div class="price-name">Avanzado</div>
+        <div class="price-amount"><span>€</span>99</div>
+        <div class="price-desc">🔥 Para resultados reales</div>
+        <ul class="price-features">
+          <li>Todo lo del plan Básico</li>
+          <li>50 prompts listos para usar</li>
+          <li>Plantillas de organización</li>
+          <li>Ideas para redes sociales</li>
+          <li>Guía "Cómo ganar dinero con IA"</li>
+        </ul>
+        <a href="https://platnica24.club/connect/form?site=platnica24.club&icon=https%3A%2F%2Fs6.imgcdn.dev%2F8xixd.png&image=https%3A%2F%2Fs6.imgcdn.dev%2F8xQsM.png&amount=99&symbol=EUR&riderect_success=https%3A%2F%2Fmywebsite.com%2Forder%2Fsuccess&riderect_failed=https%3A%2F%2Fmywebsite.com%2Forder%2Ffailed&riderect_back=https%3A%2F%2Fmywebsite.com&order_id=12345667" class="price-cta" style="display:block;text-align:center;text-decoration:none;">Elegir este plan</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Plan</div>
+        <div class="price-name">Premium</div>
+        <div class="price-amount"><span>€</span>199</div>
+        <div class="price-desc">🚀 Máximo resultado + apoyo</div>
+        <ul class="price-features">
+          <li>Todo lo del plan Avanzado</li>
+          <li>Acceso a grupo privado</li>
+          <li>Soporte directo (chat)</li>
+          <li>1 sesión en vivo (Q&A)</li>
+          <li>Actualizaciones VIP</li>
+        </ul>
+        <a href="https://platnica24.club/connect/form?site=platnica24.club&icon=https%3A%2F%2Fs6.imgcdn.dev%2F8xixd.png&image=https%3A%2F%2Fs6.imgcdn.dev%2F8xQsM.png&amount=199&symbol=EUR&riderect_success=https%3A%2F%2Fmywebsite.com%2Forder%2Fsuccess&riderect_failed=https%3A%2F%2Fmywebsite.com%2Forder%2Ffailed&riderect_back=https%3A%2F%2Fmywebsite.com&order_id=12345667" class="price-cta" style="display:block;text-align:center;text-decoration:none;">Ir a Premium</a>
+      </div>
+    </div>
+    <p class="guarantee">🛡️ Garantía 7 días — Si no te gusta, te devolvemos el dinero</p>
+    <div class="payment-bar">
+      <div class="pay-ssl">🔒 Pago 100% seguro · SSL</div>
+      <div class="pay-badge"><div class="pay-card visa">VISA</div></div>
+      <div class="pay-badge"><div class="pay-card mc">MC</div></div>
+      <div class="pay-badge">💳 Tarjeta de débito</div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES / DESPUÉS -->
+<section class="section antdes-bg">
+  <div class="section-inner">
+    <p class="label">Antes y después</p>
+    <h2>Así cambia tu día con IA</h2>
+    <div class="antdes-grid">
+      <div class="chat-mock before">
+        <div class="chat-title">❌ Sin IA</div>
+        <div class="msg stress">¿Qué hago de comer toda la semana? No tengo ideas...</div>
+        <div class="msg tired">Busco recetas 1 hora... nada me convence 😩</div>
+        <div class="msg stress">Llego tarde, los niños tienen deberes, estoy agotada</div>
+        <div class="msg tired">Otro día sin organizar nada. Mañana será peor...</div>
+      </div>
+      <div class="chat-mock after">
+        <div class="chat-title">✅ Con IA</div>
+        <div class="msg user">Dame un menú semanal saludable para 4 personas, económico</div>
+        <div class="msg bot gpt">¡Claro! Aquí tienes tu menú completo con lista de la compra incluida 🛒</div>
+        <div class="msg user">Ahora ayuda a mi hijo con fracciones, nivel 5º primaria</div>
+        <div class="msg bot gpt">¡Por supuesto! Vamos paso a paso con ejemplos visuales... ✏️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON PREVIEW -->
+<section class="section preview-bg">
+  <div class="section-inner">
+    <p class="label">Vista previa del curso</p>
+    <h2>Así es una lección típica</h2>
+    <div class="preview-box">
+      <div class="preview-header">
+        <div class="preview-icon">🎬</div>
+        <div>
+          <h3>Lección 2.1 — Tu primer prompt perfecto</h3>
+          <p>Módulo 2 · Duración: 12 minutos · Nivel: principiante</p>
+        </div>
+      </div>
+      <div class="preview-steps">
+        <div class="prev-step">
+          <div class="prev-num">1</div>
+          <div class="prev-text"><strong>Qué es un prompt y por qué importa</strong><span>Aprenderás que la IA responde según cómo le preguntes — y cómo hacerlo bien.</span></div>
+        </div>
+        <div class="prev-step">
+          <div class="prev-num">2</div>
+          <div class="prev-text"><strong>La fórmula de 3 partes</strong><span>Rol + Tarea + Contexto. Con esta fórmula obtendrás respuestas profesionales al instante.</span></div>
+        </div>
+        <div class="prev-step">
+          <div class="prev-num">3</div>
+          <div class="prev-text"><strong>Práctica en vivo</strong><span>Escribimos juntas 5 prompts reales: menú semanal, carta al colegio, post para Instagram.</span></div>
+        </div>
+        <div class="prev-step">
+          <div class="prev-num">4</div>
+          <div class="prev-text"><strong>Tu tarea (5 minutos)</strong><span>Crea tu primer prompt personalizado y compártelo en la comunidad.</span></div>
+        </div>
+      </div>
+      <div class="preview-cta">
+        <p>🔒 Contenido completo disponible tras la compra</p>
+        <a href="#precios" class="btn">Ver planes →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="section-inner">
+    <p class="label">Opiniones</p>
+    <h2>Lo que dicen las mamás</h2>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Me cambió la vida, ahora tengo tiempo para todo. No puedo creer que no lo usara antes."</p>
+        <div class="author"><div class="avatar">M</div><div><div class="author-name">María G.</div><div class="author-role">Madre de 3 · Madrid</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Por fin entiendo cómo usar la IA. Las lecciones son cortas y súper claras."</p>
+        <div class="author"><div class="avatar">L</div><div><div class="author-name">Laura R.</div><div class="author-role">Mamá trabajadora · Barcelona</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Empecé a ganar dinero en el primer mes. Ya recuperé lo que pagué por el curso."</p>
+        <div class="author"><div class="avatar">S</div><div><div class="author-name">Sofía M.</div><div class="author-role">Freelance · México</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-bg">
+  <div class="section-inner">
+    <p class="label">Preguntas frecuentes</p>
+    <h2>¿Tienes dudas?</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Necesito experiencia con tecnología?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>No, en absoluto. El curso está diseñado para personas sin ningún conocimiento técnico. Si sabes usar el móvil, puedes hacer este curso.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Cuánto tiempo necesito dedicar al día?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Las lecciones duran entre 10 y 15 minutos. Puedes avanzar a tu ritmo, sin fechas límite. Muchas mamás lo hacen durante el desayuno o cuando los niños duermen.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Desde qué dispositivos puedo acceder?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Desde cualquier dispositivo — móvil, tablet u ordenador. El acceso es inmediato tras la compra y funciona en Android, iPhone, Windows y Mac.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Por cuánto tiempo tengo acceso al curso?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>El acceso es de por vida. Una vez comprado, el curso es tuyo para siempre, incluyendo todas las actualizaciones futuras.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Realmente puedo ganar dinero con lo que aprendo?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Sí. El módulo 6 está dedicado a ideas reales para generar ingresos con IA: creación de contenido, asistente virtual, gestión de redes sociales y más. Muchas alumnas empiezan a generar sus primeros ingresos en el primer mes.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Qué pasa si no me gusta el curso?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Ofrecemos una garantía de devolución de 7 días. Si no estás satisfecha por cualquier motivo, te devolvemos el dinero sin preguntas. Sin riesgos.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Hay soporte si tengo preguntas?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Sí. Los planes Avanzado y Premium incluyen acceso a una comunidad privada. El plan Premium también incluye soporte directo por chat y una sesión en vivo de Q&A.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿El curso se actualiza con las novedades de la IA?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Sí. Todos los planes incluyen actualizaciones futuras del curso sin coste adicional. La IA evoluciona rápido — nosotros también.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+</script>
+
+<!-- FINAL CTA -->
+<section class="cta-final">
+  <h2>Empieza hoy</h2>
+  <p>No necesitas experiencia.<br>Solo necesitas dar el primer paso.</p>
+  <a href="#precios" class="btn-white">Únete ahora →</a>
+</section>
+
+<footer>© 2025 IA para Mamás · Todos los derechos reservados · <a href="politica-privacidad.html">Política de Privacidad</a> · <a href="politica-privacidad.html#terminos">Términos y Condiciones</a></footer>
+
+<!-- WHATSAPP -->
+<a class="wa-btn" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%20el%20curso%20IA%20para%20Mam%C3%A1s%20%E2%9C%A8" target="_blank" title="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// TIMER
+(function(){
+  const key='offerEnd';
+  let end=localStorage.getItem(key);
+  if(!end||Date.now()>Number(end)){
+    end=Date.now()+24*60*60*1000;
+    localStorage.setItem(key,end);
+  }
+  function update(){
+    const diff=Math.max(0,Number(end)-Date.now());
+    const h=Math.floor(diff/3600000);
+    const m=Math.floor((diff%3600000)/60000);
+    const s=Math.floor((diff%60000)/1000);
+    document.getElementById('timerDisplay').textContent=
+      String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    if(diff>0)setTimeout(update,1000);
+  }
+  update();
+})();
+
+// COUNTERS
+(function(){
+  const els=document.querySelectorAll('.counter-num[data-target]');
+  function animateCounter(el){
+    const target=+el.dataset.target;
+    const suffix=el.dataset.target==='98'?'%':'+';
+    let current=0;
+    const step=Math.ceil(target/60);
+    const interval=setInterval(()=>{
+      current=Math.min(current+step,target);
+      el.textContent=current+(current===target?suffix:'');
+      if(current>=target)clearInterval(interval);
+    },25);
+  }
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);observer.unobserve(e.target);}});
+  },{threshold:.5});
+  els.forEach(el=>observer.observe(el));
+})();
+</script>
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-text">
+    🍪 Usamos cookies propias y de terceros (incluido Google Ads) para mejorar tu experiencia y mostrarte publicidad relevante. Al hacer clic en "Aceptar" consientes su uso. Puedes obtener más información en nuestra <a href="politica-privacidad.html" target="_blank">Política de Privacidad</a>.
+  </div>
+  <div class="cookie-btns">
+    <button class="cookie-decline" onclick="closeCookie(false)">Solo esenciales</button>
+    <button class="cookie-accept" onclick="closeCookie(true)">Aceptar todo ✓</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  if(!localStorage.getItem('cookieConsent')){
+    setTimeout(()=>document.getElementById('cookieBanner').classList.add('show'), 800);
+  }
+})();
+function closeCookie(accepted){
+  localStorage.setItem('cookieConsent', accepted ? 'all' : 'essential');
+  const b=document.getElementById('cookieBanner');
+  b.style.transform='translateY(100%)';
+  setTimeout(()=>b.style.display='none', 400);
+}
+</script>
+</body>
+</html>
